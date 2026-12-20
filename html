@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Lulu ✨</title>
+<meta name="claude:search" content="A personal New Year 2027 greeting page for Lulu with a live countdown to midnight in Chennai, a tap-to-open letter, flip cards, a sky of stars that sparkle on touch, and a wish box that turns wishes into stars. Floating hearts, a love letter and a closing message. Fireworks launch at midnight. Similar to a digital love card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0c0f33;--bg2:#3a1c5a;--gold:#ffb43c;--jas:#fff7e6;--rose:#ff8fab;--ink:#f7f0ff;--soft:rgba(255,247,230,.12);--serif:'Fraunces',Georgia,serif;--sans:'Karla',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0c0f33;--bg2:#3a1c5a;--ink:#f7f0ff}}
+:root[data-theme="dark"]{--bg1:#0c0f33;--bg2:#3a1c5a;--ink:#f7f0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 1.05rem/1.7 var(--sans);background:linear-gradient(180deg,var(--bg1),var(--bg2) 85%) fixed;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 1.4rem 5rem}
+section{padding:4.5rem 0 1rem}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0 0 1rem}
+h1{font-size:clamp(3rem,13vw,5.2rem);font-style:italic;color:var(--jas)}
+h2{font-size:1.9rem;color:var(--jas)}
+.hero{text-align:center;padding-top:5rem}
+.hero p{margin:.4rem 0;color:#e7dcff}
+.clock{display:flex;justify-content:center;gap:.7rem;margin:2rem 0 .6rem}
+.u{min-width:4.4rem;padding:.8rem .4rem;border-radius:18px;background:var(--soft);border:1px solid rgba(255,180,60,.35);backdrop-filter:blur(6px)}
+.u b{display:block;font:600 2rem/1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.u span{font-size:.85rem;color:#d8cbf0}
+.note{font-size:.9rem;color:#c9bbe6}
+.letter{font-family:var(--serif);font-size:1.2rem;line-height:1.85;background:rgba(255,247,230,.07);border-left:3px solid var(--gold);padding:1.4rem 1.4rem 1.4rem 1.6rem;border-radius:4px 22px 22px 4px}
+.letter p{margin:0 0 1.1rem;opacity:0;transform:translateY(10px);transition:opacity 1.2s,transform 1.2s}
+.letter p.on{opacity:1;transform:none}
+.sign{text-align:right;font-style:italic;margin:0}
+.cards{display:grid;gap:1rem}
+.card{perspective:900px;height:150px;cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left}
+.card i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.1rem 1.3rem;border-radius:22px;backface-visibility:hidden;transition:transform .7s}
+.card .f{background:var(--soft);border:1px solid rgba(255,180,60,.4);font:400 1.6rem var(--serif);font-style:normal;color:var(--jas)}
+.card .b{background:linear-gradient(135deg,#ffb43c,#ff8fab);color:#2a1238;transform:rotateY(180deg);font-style:normal;font-weight:600;text-align:center}
+.card{position:relative}
+.card.flip .f{transform:rotateY(-180deg)}
+.card.flip .b{transform:rotateY(0)}
+.card:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+form{display:flex;gap:.6rem;flex-wrap:wrap}
+input{flex:1 1 220px;padding:.9rem 1.1rem;border-radius:999px;border:1px solid rgba(255,180,60,.5);background:rgba(12,15,51,.6);color:var(--ink);font:inherit}
+.btn{padding:.9rem 1.6rem;border:0;border-radius:999px;background:var(--gold);color:#2a1238;font:600 1rem var(--sans);cursor:pointer}
+.wish{position:fixed;bottom:12vh;z-index:3;max-width:70vw;padding:.4rem .9rem;border-radius:999px;background:rgba(255,247,230,.92);color:#2a1238;font:600 .95rem var(--sans);pointer-events:none;animation:up 9s ease-out forwards}
+@keyframes up{to{transform:translateY(-75vh);opacity:0}}
+#gate{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center;padding:2rem;background:linear-gradient(180deg,var(--bg1),var(--bg2));transition:opacity 1.2s}
+#gate.off{opacity:0;pointer-events:none}
+#gate h2{font-size:2.2rem;font-style:italic;margin:0}
+.big{display:none;text-align:center}
+.done .big{display:block}.done .clock,.done .wait{display:none}
+footer{text-align:center;color:#c9bbe6;font-size:.9rem;padding-top:3rem}
+.heart{position:fixed;bottom:-30px;z-index:2;pointer-events:none;animation:rise linear forwards;filter:drop-shadow(0 0 6px rgba(255,143,171,.8))}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx,0px));opacity:0}}
+.glow{text-shadow:0 0 24px rgba(255,143,171,.7);animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{text-shadow:0 0 38px rgba(255,143,171,1)}}
+.rv{opacity:0;transform:translateY(12px);transition:opacity 1.6s,transform 1.6s}
+.rv.on{opacity:1;transform:none}
+.love{font-family:var(--serif);font-size:1.2rem;line-height:1.9;background:linear-gradient(160deg,rgba(255,143,171,.15),rgba(255,247,230,.06));border:1px solid rgba(255,143,171,.4);padding:1.6rem;border-radius:26px;box-shadow:0 0 40px rgba(255,143,171,.15)}
+.love p{margin:0 0 1.2rem}
+.finale{text-align:center;padding:5rem 0 2rem}
+.finale h2{font-size:2.3rem;font-style:italic}
+@media (prefers-reduced-motion:reduce){.heart{display:none}.rv{opacity:1;transform:none;transition:none}.glow{animation:none}}
+@media (prefers-reduced-motion:reduce){.letter p{transition:none;opacity:1;transform:none}.wish{animation-duration:14s}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="gate">
+  <h2 class="glow">Happy New Year, My Special Person ❤️</h2>
+  <p style="margin:0;color:#e7dcff">Lulu, this one’s for you. Tap to open.</p>
+  <button class="btn" id="open">Open ❤️</button>
+</div>
+<main>
+  <section class="hero" id="top">
+    <h1>Lulu</h1>
+    <p class="wait">The new year reaches you in Chennai in</p>
+    <div class="clock" id="clock" role="timer" aria-live="off">
+      <div class="u"><b id="d">00</b><span>days</span></div>
+      <div class="u"><b id="h">00</b><span>hours</span></div>
+      <div class="u"><b id="m">00</b><span>minutes</span></div>
+      <div class="u"><b id="s">00</b><span>seconds</span></div>
+    </div>
+    <p class="note wait">Counting down to midnight on 1 January 2027, Chennai time. Touch the sky to make it sparkle.</p>
+    <div class="big"><h2 style="font-size:2.4rem">Happy New Year, Lara Bourgi ✨</h2><p>2027 starts now, and it’s yours.</p></div>
+  </section>
+
+  <section>
+    <h2>A few words, Lulu</h2>
+    <div class="letter" id="letter">
+      <p>As the year turns, I wanted you to hear this from me.</p>
+      <p>I appreciate everything about you: your smile, and the way you make me feel safe. There is so much I can’t put into words, but you mean the world to me.</p>
+      <p>I hope this new year brings you joy, and that every vision you hold for it comes true.</p>
+      <p>No reply needed. Just know someone is cheering for you, wherever you are.</p>
+      <p class="sign">Devon</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three wishes for you</h2>
+    <div class="cards">
+      <button class="card"><i class="f">Joy</i><i class="b">May every day hold something that makes you smile the way you make others smile.</i></button>
+      <button class="card"><i class="f">Peace</i><i class="b">May you always feel as safe and held as you make the people around you feel.</i></button>
+      <button class="card"><i class="f">Your vision</i><i class="b">May every plan and dream you hold for 2027 find its way to you.</i></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Make a wish for 2027</h2>
+    <form id="wf">
+      <input id="wi" maxlength="80" placeholder="Type your wish here" aria-label="Your wish">
+      <button class="btn" type="submit">Send it to the stars</button>
+    </form>
+    <p class="note">Your wish floats up into the sky. It stays on your screen only.</p>
+  </section>
+  <section>
+    <h2>What you mean to me</h2>
+    <div class="love">
+      <p class="rv">My Lulu,</p>
+      <p class="rv">There are things I can say easily, and things I can’t. You belong to the second kind.</p>
+      <p class="rv">Your smile is the first thing I think of when I think of good days. It has a way of making a heavy day lighter, and I never want to take that for granted.</p>
+      <p class="rv">With you, I feel safe. Not just comfortable, but safe, like I can be completely myself and still be held. That is rare, and I know it.</p>
+      <p class="rv">There is so much more I can’t put into words. You mean the world to me, and that is the truest sentence I own.</p>
+      <p class="rv">I want you to know that you are valued, you are cherished, and you have never been a small part of my life.</p>
+      <p class="rv">I hope 2027 gives you joy so big it surprises you, and that every vision you carry for this year becomes real. You deserve all of it, and more.</p>
+      <p class="rv" style="margin:0">Thank you for everything you have been to me.</p>
+    </div>
+  </section>
+
+  <section class="finale">
+    <h2 class="glow rv">You mean the world to me.</h2>
+    <p class="rv">Today, tomorrow, and all through 2027.<br>Happy New Year, my special person ❤️</p>
+    <button class="btn rv" id="hb">Send you a few hearts ❤️</button>
+  </section>
+  <footer>Wishing you a beautiful year ahead, Lulu.</footer>
+</main>
+
+<script>
+const T=Date.UTC(2026,11,31,18,30); // 00:00 on 1 Jan 2027 in Chennai (UTC+5:30)
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+let W,H,stars=[],ps=[],done=false;
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+ stars=Array.from({length:Math.min(160,W*H/6000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.3,w:Math.random()*.02+.005}));}
+addEventListener('resize',size);size();
+function burst(x,y,n=50,hue){hue=hue??Math.random()*60+20;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*4+1;
+ ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:`hsl(${hue+Math.random()*40},100%,${65+Math.random()*20}%)`});}}
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,input'))burst(e.clientX,e.clientY,22)});
+addEventListener('pointermove',e=>{if(e.pressure>0||e.pointerType==='mouse')ps.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5),vy:(Math.random()-.5),l:.6,c:'#ffd98a'})});
+(function loop(t){cx.clearRect(0,0,W,H);
+ for(const s of stars){s.p+=s.w;cx.globalAlpha=.4+.6*Math.abs(Math.sin(s.p));cx.fillStyle='#fff7e6';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();}
+ for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.99;p.l-=.013;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2,0,6.283);cx.fill();}
+ ps=ps.filter(p=>p.l>0);cx.globalAlpha=1;requestAnimationFrame(loop)})();
+
+const el=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+function celebrate(){if(done)return;done=true;document.body.classList.add('done');
+ let k=0;const iv=setInterval(()=>{burst(Math.random()*W,Math.random()*H*.6,70);if(++k>40)clearInterval(iv)},450);}
+function tick(){const d=T-Date.now();if(d<=0){celebrate();return}
+ el('d').textContent=pad(Math.floor(d/864e5));el('h').textContent=pad(Math.floor(d/36e5)%24);
+ el('m').textContent=pad(Math.floor(d/6e4)%60);el('s').textContent=pad(Math.floor(d/1e3)%60);}
+tick();setInterval(tick,1000);
+
+el('open').onclick=()=>{el('gate').classList.add('off');burst(W/2,H/2,80,40);
+ document.querySelectorAll('.letter p').forEach((p,i)=>setTimeout(()=>p.classList.add('on'),1400+i*1700));};
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{c.classList.toggle('flip');const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30)});
+el('wf').onsubmit=e=>{e.preventDefault();const v=el('wi').value.trim();if(!v)return;
+ const w=document.createElement('div');w.className='wish';w.textContent='✨ '+v;w.style.left=(10+Math.random()*40)+'vw';document.body.appendChild(w);
+ setTimeout(()=>w.remove(),9500);burst(innerWidth*.5,innerHeight*.5,60);
+ stars.push({x:Math.random()*W,y:Math.random()*H*.5,r:2.4,p:0,w:.02});el('wi').value='';};
+function heart(){const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💖','💗','✨'][Math.random()*4|0];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*20)+'px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14000);}
+setInterval(()=>{if(!document.hidden)heart()},1100);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+el('hb').onclick=()=>{for(let i=0;i<14;i++)setTimeout(heart,i*90);burst(W/2,H/2,70,340)};
+if(location.hash==='#midnight')celebrate();
+</script>
+</body>
+</html>
